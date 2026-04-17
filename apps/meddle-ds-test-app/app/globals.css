@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-mona-sans);
+  --font-heading: var(--font-mona-sans);
+  --font-serif: var(--font-source-serif);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── Light mode ─────────────────────────────────────────────────────────── */
+:root {
+  /* Meddle semantic tokens — Light */
+  --meddle-bg:                  #f5f8f8;
+  --meddle-surface:             #f9f8f5;
+  --meddle-surface-2:           #ffffff;
+  --meddle-surface-offset:      #edeae4;
+  --meddle-primary:             #168f9c;
+  --meddle-primary-hover:       #127985;
+  --meddle-primary-active:      #0e636e;
+  --meddle-primary-subtle:      #e8f4f5;
+  --meddle-primary-muted:       #f0f4f4;
+  --meddle-primary-transparent: rgba(221, 227, 227, 0.35);
+  --meddle-text-primary:        #24221b;
+  --meddle-text-secondary:      #6e6d67;
+  --meddle-text-tertiary:       #a5a49f;
+  --meddle-text-on-primary:     #ffffff;
+  --meddle-text-inverse:        #f9f8f5;
+  --meddle-border:              #e8f4f5;
+  --meddle-divider:             #e3e8e8;
+  --meddle-warning:             #c47a1a;
+  --meddle-warning-subtle:      #fef4e6;
+  --meddle-info:                #2c82c5;
+  --meddle-info-subtle:         #e8f3fc;
+  --meddle-success:             #3d8b2f;
+  --meddle-success-subtle:      #edf7eb;
+  --meddle-error:               #c4314b;
+  --meddle-error-subtle:        #fdecef;
+  --meddle-coral:               #f05a35;
+  --meddle-coral-subtle:        #fef0ec;
+
+  /* Radius scale */
+  --meddle-radius-sm:           8px;
+  --meddle-radius-md:           10px;
+  --meddle-radius-lg:           12px;
+  --meddle-radius-card-inner:   16px;
+  --meddle-radius-btn:          12px;
+  --meddle-radius-btn-xl:       20px;
+  --meddle-radius-card:         24px;
+  --meddle-radius-sidebar:      32px;
+
+  /* Glass card surface (light) */
+  --meddle-glass-bg:            rgba(255, 255, 255, 0.60);
+  --meddle-glass-border:        rgba(255, 255, 255, 0.80);
+
+  /* shadcn vars — Light */
+  --background:           oklch(0.975 0.007 197);   /* #f5f8f8 */
+  --foreground:           oklch(0.200 0.012 75);    /* #24221b */
+  --card:                 oklch(1 0 0);
+  --card-foreground:      oklch(0.200 0.012 75);
+  --popover:              oklch(1 0 0);
+  --popover-foreground:   oklch(0.200 0.012 75);
+  --primary:              oklch(0.570 0.090 197);   /* #168f9c */
+  --primary-foreground:   oklch(1 0 0);
+  --secondary:            oklch(0.960 0.008 197);   /* #f0f4f4 */
+  --secondary-foreground: oklch(0.430 0.065 197);   /* #0e636e */
+  --muted:                oklch(0.960 0.008 197);
+  --muted-foreground:     oklch(0.500 0.010 75);    /* #6e6d67 */
+  --accent:               oklch(0.960 0.012 197);
+  --accent-foreground:    oklch(0.200 0.012 75);
+  --destructive:          oklch(0.620 0.200 27);    /* #c4314b */
+  --border:               oklch(0.930 0.010 197);   /* #e8f4f5 */
+  --input:                oklch(0.920 0.008 197);
+  --ring:                 oklch(0.570 0.090 197);
+  --chart-1:              oklch(0.570 0.090 197);
+  --chart-2:              oklch(0.560 0.120 230);
+  --chart-3:              oklch(0.600 0.130 60);
+  --chart-4:              oklch(0.430 0.065 197);
+  --chart-5:              oklch(0.500 0.010 75);
+  --radius:               0.75rem;
+  --sidebar:              oklch(1 0 0 / 70%);
+  --sidebar-foreground:   oklch(0.200 0.012 75);
+  --sidebar-primary:      oklch(0.570 0.090 197);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent:       oklch(0.960 0.008 197);
+  --sidebar-accent-foreground: oklch(0.200 0.012 75);
+  --sidebar-border:       oklch(0.930 0.010 197);
+  --sidebar-ring:         oklch(0.570 0.090 197);
+}
+
+/* ─── Dark mode ──────────────────────────────────────────────────────────── */
+.dark {
+  /* Meddle semantic tokens — Dark */
+  --meddle-bg:                  #141311;
+  --meddle-surface:             #1a1917;
+  --meddle-surface-2:           #201f1d;
+  --meddle-surface-offset:      #1c1b19;
+  --meddle-primary:             #51afba;
+  --meddle-primary-hover:       #7ac2cb;
+  --meddle-primary-active:      #a3d6db;
+  --meddle-primary-subtle:      #1d2e2b;
+  --meddle-primary-muted:       #1d2e2b;
+  --meddle-primary-transparent: rgba(75, 78, 77, 0.40);
+  --meddle-text-primary:        #cdccca;
+  --meddle-text-secondary:      #8a8985;
+  --meddle-text-tertiary:       #5e5d5b;
+  --meddle-text-on-primary:     #ffffff;
+  --meddle-text-inverse:        #24221b;
+  --meddle-border:              #3a3937;
+  --meddle-divider:             #2e2d2b;
+  --meddle-warning:             #e8a840;
+  --meddle-warning-subtle:      #2b2218;
+  --meddle-info:                #5ba5d9;
+  --meddle-info-subtle:         #182530;
+  --meddle-success:             #6daa45;
+  --meddle-success-subtle:      #1e2b18;
+  --meddle-error:               #e05a6f;
+  --meddle-error-subtle:        #2e1a1e;
+  --meddle-coral:               #ff7f5c;
+  --meddle-coral-subtle:        #2e1f1a;
+
+  /* Glass card surface (dark) */
+  --meddle-glass-bg:            rgba(32, 31, 29, 0.70);
+  --meddle-glass-border:        rgba(58, 57, 55, 0.80);
+
+  /* shadcn vars — Dark (Meddle palette) */
+  --background:           #141311;
+  --foreground:           #cdccca;
+  --card:                 #201f1d;
+  --card-foreground:      #cdccca;
+  --popover:              #1c1b19;
+  --popover-foreground:   #cdccca;
+  --primary:              #51afba;
+  --primary-foreground:   #ffffff;
+  --secondary:            #1d2e2b;
+  --secondary-foreground: #a3d6db;
+  --muted:                #2e2d2b;
+  --muted-foreground:     #8a8985;
+  --accent:               rgba(75, 78, 77, 0.40);
+  --accent-foreground:    #cdccca;
+  --destructive:          #e05a6f;
+  --border:               #3a3937;
+  --input:                #2e2d2b;
+  --ring:                 #51afba;
+  --chart-1:              #51afba;
+  --chart-2:              #5ba5d9;
+  --chart-3:              #e8a840;
+  --chart-4:              #a3d6db;
+  --chart-5:              #8a8985;
+  --sidebar:              rgba(26, 25, 23, 0.90);
+  --sidebar-foreground:   #cdccca;
+  --sidebar-primary:      #51afba;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent:       #1d2e2b;
+  --sidebar-accent-foreground:  #cdccca;
+  --sidebar-border:       #3a3937;
+  --sidebar-ring:         #51afba;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  /* Mona Sans — SemiExpanded Regular */
+  .mona-semi {
+    font-family: var(--font-mona-sans), sans-serif;
+    font-variation-settings: "wdth" 112.5, "wght" 400;
+  }
+  /* Mona Sans — SemiExpanded Medium */
+  .mona-semi-md {
+    font-family: var(--font-mona-sans), sans-serif;
+    font-variation-settings: "wdth" 112.5, "wght" 500;
+  }
+  /* Mona Sans — Display SemiExpanded Medium (headings) */
+  .mona-display {
+    font-family: var(--font-mona-sans), sans-serif;
+    font-variation-settings: "wdth" 112.5, "wght" 500;
+  }
+  /* Legacy alias */
+  .font-display-heading {
+    font-family: var(--font-mona-sans), sans-serif;
+    font-variation-settings: "wdth" 112.5, "wght" 500;
+  }
+
+  /* Glass card helpers — auto-adapt to dark/light */
+  .glass-card {
+    background: var(--meddle-glass-bg);
+    border: 1px solid var(--meddle-glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
