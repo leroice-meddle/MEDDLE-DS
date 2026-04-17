@@ -75,7 +75,7 @@ export default function Components() {
         {/* Hero */}
         <div>
           <h1 className="mona-display text-5xl text-[var(--meddle-text-primary)] leading-tight tracking-tight">
-            shadcn/ui
+            Meddle DS
           </h1>
           <p className="mona-semi text-base text-[var(--meddle-text-secondary)] mt-2">
             Every component. Meddle tokens. One page.
@@ -526,7 +526,7 @@ export default function Components() {
         {/* Footer */}
         <div className="border-t border-[var(--meddle-divider)] pt-8">
           <p className="mona-semi text-xs text-[var(--meddle-text-secondary)]">
-            Meddle DS · shadcn/ui · Mona Sans VF · Phosphor Icons · Tailwind v4
+            Meddle DS · Mona Sans VF · Phosphor Icons · Tailwind v4
           </p>
         </div>
 

@@ -395,7 +395,7 @@ export default function Blocks() {
           Component Blocks
         </h1>
         <p className="mona-semi text-base text-[var(--meddle-text-secondary)] mt-1">
-          shadcn/ui blocks restyled with Meddle tokens — ready to bring into Figma.
+          Meddle DS blocks — ready to bring into Figma.
         </p>
       </div>
 
