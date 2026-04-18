@@ -207,8 +207,7 @@ function Stars({ opacity }: { opacity: number }) {
           key={i}
           className="absolute rounded-full bg-white"
           style={{
-            left: `${x}%`,
-            top: `${y}%`,
+            left: `${x}%`, top: `${y}%`,
             width: i % 5 === 0 ? "2px" : "1px",
             height: i % 5 === 0 ? "2px" : "1px",
             opacity: 0.3 + (i % 4) * 0.2,
@@ -220,18 +219,8 @@ function Stars({ opacity }: { opacity: number }) {
 }
 
 // ─── Stat pill ────────────────────────────────────────────────────────────────
-function StatPill({
-  label,
-  value,
-  accent,
-  accentRgb,
-  delay = 0,
-}: {
-  label: string;
-  value: string;
-  accent: string;
-  accentRgb: string;
-  delay?: number;
+function StatPill({ label, value, accent, accentRgb }: {
+  label: string; value: string; accent: string; accentRgb: string;
 }) {
   return (
     <div
@@ -241,19 +230,12 @@ function StatPill({
         border: `1px solid rgba(${accentRgb}, 0.20)`,
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
-        animationDelay: `${delay}ms`,
       }}
     >
-      <span
-        className="mona-semi uppercase tracking-widest"
-        style={{ fontSize: "9px", color: accent }}
-      >
+      <span className="mona-semi uppercase tracking-widest" style={{ fontSize: "9px", color: accent }}>
         {label}
       </span>
-      <span
-        className="mona-semi-md text-sm leading-tight"
-        style={{ color: "var(--meddle-text-primary)" }}
-      >
+      <span className="mona-semi-md text-sm leading-tight" style={{ color: "var(--meddle-text-primary)" }}>
         {value}
       </span>
     </div>
@@ -261,35 +243,22 @@ function StatPill({
 }
 
 // ─── Chapter section ──────────────────────────────────────────────────────────
-function ChapterSection({
-  chapter,
-  isActive,
-}: {
-  chapter: (typeof chapters)[0];
-  isActive: boolean;
-}) {
+function ChapterSection({ chapter }: { chapter: (typeof chapters)[0] }) {
   return (
     <section
-      className="relative flex-shrink-0 w-screen h-screen overflow-hidden"
-      style={{
-        background: chapter.bg,
-        scrollSnapAlign: "start",
-      }}
+      data-chapter
+      className="relative flex-shrink-0 w-screen overflow-hidden"
+      style={{ background: chapter.bg, scrollSnapAlign: "start", height: "100dvh" }}
     >
-      {/* Stars */}
       <Stars opacity={chapter.starOpacity} />
 
-      {/* Ambient glow blob */}
+      {/* Ambient glow */}
       <div
         className="absolute pointer-events-none"
         style={{
-          width: "600px",
-          height: "600px",
-          borderRadius: "50%",
+          width: "600px", height: "600px", borderRadius: "50%",
           background: `radial-gradient(ellipse, rgba(${chapter.accentRgb}, 0.12) 0%, transparent 70%)`,
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
+          top: "50%", left: "50%", transform: "translate(-50%, -50%)",
           filter: "blur(40px)",
         }}
       />
@@ -300,7 +269,7 @@ function ChapterSection({
         style={{
           fontFamily: "var(--font-mona-sans)",
           fontVariationSettings: '"wdth" 112.5, "wght" 700',
-          fontSize: "clamp(180px, 25vw, 360px)",
+          fontSize: "clamp(120px, 22vw, 360px)",
           lineHeight: 0.85,
           color: `rgba(${chapter.accentRgb}, 0.05)`,
           right: chapter.layout === "left" ? "-0.05em" : "auto",
@@ -314,71 +283,61 @@ function ChapterSection({
         {chapter.num}
       </div>
 
-      {/* Top meta bar */}
-      <div className="absolute top-8 left-10 right-10 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      {/* ─── MOBILE: single-column vertical layout ─── */}
+      <div className="md:hidden flex flex-col h-full">
+        {/* Meta bar */}
+        <div className="flex items-center justify-between px-5 pt-7 pb-2 flex-shrink-0">
+          <div className="flex items-center gap-2">
+            <span
+              className="mona-semi uppercase tracking-widest text-[10px]"
+              style={{ color: `rgba(${chapter.accentRgb}, 0.7)` }}
+            >
+              Ch. {chapter.num}
+            </span>
+            <span className="w-6 h-px" style={{ background: `rgba(${chapter.accentRgb}, 0.3)` }} />
+            <span
+              className="mona-semi uppercase tracking-widest text-[10px]"
+              style={{ color: "var(--meddle-text-tertiary)" }}
+            >
+              {chapter.year}
+            </span>
+          </div>
           <span
-            className="mona-semi uppercase tracking-widest text-[10px]"
-            style={{ color: `rgba(${chapter.accentRgb}, 0.7)` }}
-          >
-            Chapter {chapter.num}
-          </span>
-          <span
-            className="w-8 h-px"
-            style={{ background: `rgba(${chapter.accentRgb}, 0.3)` }}
-          />
-          <span
-            className="mona-semi uppercase tracking-widest text-[10px]"
+            className="mona-semi text-[9px] uppercase tracking-widest"
             style={{ color: "var(--meddle-text-tertiary)" }}
           >
-            {chapter.year}
+            Anakin Skywalker
           </span>
         </div>
-        <span
-          className="mona-semi text-[10px] uppercase tracking-widest"
-          style={{ color: "var(--meddle-text-tertiary)" }}
-        >
-          The Story of Anakin Skywalker
-        </span>
-      </div>
 
-      {/* Quote — floats upper-mid */}
-      <div
-        className="absolute left-1/2 -translate-x-1/2"
-        style={{ top: "clamp(80px, 15vh, 140px)", width: "min(700px, 80vw)" }}
-      >
-        <div
-          className="px-8 py-6 rounded-3xl text-center"
-          style={{
-            background: `rgba(${accentRgbFromChapter(chapter)}, 0.05)`,
-            border: `1px solid rgba(${accentRgbFromChapter(chapter)}, 0.12)`,
-            backdropFilter: "blur(8px)",
-            WebkitBackdropFilter: "blur(8px)",
-          }}
-        >
-          <span
-            className="italic leading-relaxed block"
+        {/* Content — fills remaining height, scrolls if needed */}
+        <div className="flex-1 overflow-y-auto px-4 pb-24 flex flex-col gap-3">
+          {/* Quote */}
+          <div
+            className="px-5 py-4 rounded-2xl"
             style={{
-              fontFamily: "var(--font-source-serif)",
-              fontSize: "clamp(16px, 2.2vw, 22px)",
-              color: "var(--meddle-text-primary)",
-              fontWeight: 300,
+              background: `rgba(${chapter.accentRgb}, 0.05)`,
+              border: `1px solid rgba(${chapter.accentRgb}, 0.12)`,
+              backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
             }}
           >
-            &ldquo;{chapter.quote}&rdquo;
-          </span>
-        </div>
-      </div>
+            <span
+              className="italic leading-relaxed block text-center"
+              style={{
+                fontFamily: "var(--font-source-serif)",
+                fontSize: "clamp(15px, 4vw, 18px)",
+                color: "var(--meddle-text-primary)",
+                fontWeight: 300,
+              }}
+            >
+              &ldquo;{chapter.quote}&rdquo;
+            </span>
+          </div>
 
-      {/* Main content area */}
-      <div
-        className="absolute bottom-0 left-0 right-0"
-        style={{ height: "55vh" }}
-      >
-        <div className="h-full px-10 pb-10 flex gap-5 items-end">
-          {/* Hero glass card */}
+          {/* Hero card */}
           <div
-            className="flex-1 max-w-xl rounded-[28px] p-7 flex flex-col gap-4"
+            className="rounded-[22px] p-5 flex flex-col gap-3"
             style={{
               background: chapter.cardBg,
               border: `1px solid ${chapter.cardBorder}`,
@@ -387,177 +346,150 @@ function ChapterSection({
               boxShadow: `0 8px 48px rgba(0,0,0,0.4), 0 0 0 0.5px rgba(${chapter.accentRgb}, 0.1) inset`,
             }}
           >
-            {/* Card inner header */}
             <div
               className="flex items-center gap-2 pb-3"
               style={{ borderBottom: `1px solid rgba(${chapter.accentRgb}, 0.15)` }}
             >
-              <div
-                className="w-2 h-2 rounded-full"
-                style={{ background: chapter.accent }}
-              />
-              <span
-                className="mona-semi uppercase tracking-widest text-[9px]"
-                style={{ color: chapter.accent }}
-              >
+              <div className="w-2 h-2 rounded-full" style={{ background: chapter.accent }} />
+              <span className="mona-semi uppercase tracking-widest text-[9px]" style={{ color: chapter.accent }}>
                 {chapter.year}
               </span>
             </div>
-
-            {/* Title */}
             <h2
               className="mona-display leading-tight"
-              style={{
-                fontSize: "clamp(22px, 3vw, 34px)",
-                color: "var(--meddle-text-primary)",
-                letterSpacing: "-0.02em",
-              }}
+              style={{ fontSize: "clamp(22px, 6vw, 30px)", color: "var(--meddle-text-primary)", letterSpacing: "-0.02em" }}
             >
               {chapter.title}
             </h2>
-
-            {/* Narrative */}
             <p
               className="leading-relaxed"
               style={{
                 fontFamily: "var(--font-source-serif)",
-                fontSize: "clamp(13px, 1.4vw, 15px)",
+                fontSize: "clamp(13px, 3.5vw, 15px)",
                 color: "var(--meddle-text-secondary)",
                 fontWeight: 300,
               }}
             >
               {chapter.narrative}
             </p>
-
-            {/* Subtitle accent */}
-            <p
-              className="mona-semi text-xs italic"
-              style={{ color: `rgba(${chapter.accentRgb}, 0.7)` }}
-            >
+            <p className="mona-semi text-xs italic" style={{ color: `rgba(${chapter.accentRgb}, 0.7)` }}>
               {chapter.subtitle}
             </p>
           </div>
 
-          {/* Stats column */}
-          <div className="flex flex-col gap-2.5 w-52 flex-shrink-0">
-            {/* Label */}
-            <p
-              className="mona-semi uppercase tracking-widest text-[9px] mb-1"
-              style={{ color: "var(--meddle-text-tertiary)" }}
-            >
-              Data
-            </p>
-            {chapter.stats.map((s, i) => (
-              <StatPill
-                key={s.label}
-                label={s.label}
-                value={s.value}
-                accent={chapter.accent}
-                accentRgb={chapter.accentRgb}
-                delay={i * 60}
-              />
+          {/* Stats 2×2 grid */}
+          <div className="grid grid-cols-2 gap-2">
+            {chapter.stats.map((s) => (
+              <StatPill key={s.label} label={s.label} value={s.value} accent={chapter.accent} accentRgb={chapter.accentRgb} />
             ))}
+          </div>
+        </div>
+      </div>
 
-            {/* Overlay showcase pill — demonstrates heavy blur */}
-            <div
-              className="mt-1 px-4 py-3 rounded-2xl"
+      {/* ─── DESKTOP: absolute-positioned layout ─── */}
+      <div className="hidden md:block">
+        {/* Top meta bar */}
+        <div className="absolute top-8 left-10 right-10 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="mona-semi uppercase tracking-widest text-[10px]" style={{ color: `rgba(${chapter.accentRgb}, 0.7)` }}>
+              Chapter {chapter.num}
+            </span>
+            <span className="w-8 h-px" style={{ background: `rgba(${chapter.accentRgb}, 0.3)` }} />
+            <span className="mona-semi uppercase tracking-widest text-[10px]" style={{ color: "var(--meddle-text-tertiary)" }}>
+              {chapter.year}
+            </span>
+          </div>
+          <span className="mona-semi text-[10px] uppercase tracking-widest" style={{ color: "var(--meddle-text-tertiary)" }}>
+            The Story of Anakin Skywalker
+          </span>
+        </div>
+
+        {/* Quote */}
+        <div className="absolute left-1/2 -translate-x-1/2" style={{ top: "clamp(80px, 15vh, 140px)", width: "min(700px, 80vw)" }}>
+          <div
+            className="px-8 py-6 rounded-3xl text-center"
+            style={{
+              background: `rgba(${chapter.accentRgb}, 0.05)`,
+              border: `1px solid rgba(${chapter.accentRgb}, 0.12)`,
+              backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
+            }}
+          >
+            <span
+              className="italic leading-relaxed block"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                backdropFilter: "blur(40px)",
-                WebkitBackdropFilter: "blur(40px)",
+                fontFamily: "var(--font-source-serif)",
+                fontSize: "clamp(16px, 2.2vw, 22px)",
+                color: "var(--meddle-text-primary)",
+                fontWeight: 300,
               }}
             >
-              <span
-                className="mona-semi uppercase tracking-widest text-[9px]"
-                style={{ color: "var(--meddle-text-tertiary)" }}
-              >
-                Heavy blur overlay
-              </span>
-              <div
-                className="mt-1 h-1 rounded-full overflow-hidden"
-                style={{ background: `rgba(${chapter.accentRgb}, 0.15)` }}
-              >
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: "80%", background: chapter.accent }}
-                />
+              &ldquo;{chapter.quote}&rdquo;
+            </span>
+          </div>
+        </div>
+
+        {/* Bottom content — 3 columns */}
+        <div className="absolute bottom-0 left-0 right-0" style={{ height: "55vh" }}>
+          <div className="h-full px-10 pb-10 flex gap-5 items-end">
+            {/* Hero card */}
+            <div
+              className="flex-1 max-w-xl rounded-[28px] p-7 flex flex-col gap-4"
+              style={{
+                background: chapter.cardBg,
+                border: `1px solid ${chapter.cardBorder}`,
+                backdropFilter: "blur(28px)",
+                WebkitBackdropFilter: "blur(28px)",
+                boxShadow: `0 8px 48px rgba(0,0,0,0.4), 0 0 0 0.5px rgba(${chapter.accentRgb}, 0.1) inset`,
+              }}
+            >
+              <div className="flex items-center gap-2 pb-3" style={{ borderBottom: `1px solid rgba(${chapter.accentRgb}, 0.15)` }}>
+                <div className="w-2 h-2 rounded-full" style={{ background: chapter.accent }} />
+                <span className="mona-semi uppercase tracking-widest text-[9px]" style={{ color: chapter.accent }}>{chapter.year}</span>
+              </div>
+              <h2 className="mona-display leading-tight" style={{ fontSize: "clamp(22px, 3vw, 34px)", color: "var(--meddle-text-primary)", letterSpacing: "-0.02em" }}>
+                {chapter.title}
+              </h2>
+              <p className="leading-relaxed" style={{ fontFamily: "var(--font-source-serif)", fontSize: "clamp(13px, 1.4vw, 15px)", color: "var(--meddle-text-secondary)", fontWeight: 300 }}>
+                {chapter.narrative}
+              </p>
+              <p className="mona-semi text-xs italic" style={{ color: `rgba(${chapter.accentRgb}, 0.7)` }}>{chapter.subtitle}</p>
+            </div>
+
+            {/* Stats column */}
+            <div className="flex flex-col gap-2.5 w-52 flex-shrink-0">
+              <p className="mona-semi uppercase tracking-widest text-[9px] mb-1" style={{ color: "var(--meddle-text-tertiary)" }}>Data</p>
+              {chapter.stats.map((s) => (
+                <StatPill key={s.label} label={s.label} value={s.value} accent={chapter.accent} accentRgb={chapter.accentRgb} />
+              ))}
+              <div className="mt-1 px-4 py-3 rounded-2xl" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(40px)", WebkitBackdropFilter: "blur(40px)" }}>
+                <span className="mona-semi uppercase tracking-widest text-[9px]" style={{ color: "var(--meddle-text-tertiary)" }}>Heavy blur overlay</span>
+                <div className="mt-1 h-1 rounded-full overflow-hidden" style={{ background: `rgba(${chapter.accentRgb}, 0.15)` }}>
+                  <div className="h-full rounded-full" style={{ width: "80%", background: chapter.accent }} />
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Second glass panel — layered glass demo */}
-          <div className="flex flex-col gap-2.5 w-44 flex-shrink-0 self-stretch justify-end">
-            <p
-              className="mona-semi uppercase tracking-widest text-[9px]"
-              style={{ color: "var(--meddle-text-tertiary)" }}
-            >
-              Layers
-            </p>
-            {/* Layer 1 — most transparent */}
-            <div
-              className="flex-1 rounded-2xl p-4 flex flex-col gap-2"
-              style={{
-                background: `rgba(${chapter.accentRgb}, 0.04)`,
-                border: `1px solid rgba(${chapter.accentRgb}, 0.10)`,
-                backdropFilter: "blur(8px)",
-                WebkitBackdropFilter: "blur(8px)",
-              }}
-            >
-              {/* Layer 2 — inside */}
-              <div
-                className="rounded-xl p-3"
-                style={{
-                  background: `rgba(${chapter.accentRgb}, 0.08)`,
-                  border: `1px solid rgba(${chapter.accentRgb}, 0.15)`,
-                  backdropFilter: "blur(16px)",
-                  WebkitBackdropFilter: "blur(16px)",
-                }}
-              >
-                {/* Layer 3 — innermost */}
-                <div
-                  className="rounded-lg p-2"
-                  style={{
-                    background: `rgba(${chapter.accentRgb}, 0.14)`,
-                    border: `1px solid rgba(${chapter.accentRgb}, 0.22)`,
-                  }}
-                >
-                  <span
-                    className="mona-semi-md text-[11px]"
-                    style={{ color: chapter.accent }}
-                  >
-                    3× depth
-                  </span>
+            {/* Layers panel */}
+            <div className="flex flex-col gap-2.5 w-44 flex-shrink-0 self-stretch justify-end">
+              <p className="mona-semi uppercase tracking-widest text-[9px]" style={{ color: "var(--meddle-text-tertiary)" }}>Layers</p>
+              <div className="flex-1 rounded-2xl p-4 flex flex-col gap-2" style={{ background: `rgba(${chapter.accentRgb}, 0.04)`, border: `1px solid rgba(${chapter.accentRgb}, 0.10)`, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}>
+                <div className="rounded-xl p-3" style={{ background: `rgba(${chapter.accentRgb}, 0.08)`, border: `1px solid rgba(${chapter.accentRgb}, 0.15)`, backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)" }}>
+                  <div className="rounded-lg p-2" style={{ background: `rgba(${chapter.accentRgb}, 0.14)`, border: `1px solid rgba(${chapter.accentRgb}, 0.22)` }}>
+                    <span className="mona-semi-md text-[11px]" style={{ color: chapter.accent }}>3× depth</span>
+                  </div>
+                  <p className="mona-semi text-[10px] mt-2" style={{ color: "var(--meddle-text-tertiary)" }}>16px blur</p>
                 </div>
-                <p
-                  className="mona-semi text-[10px] mt-2"
-                  style={{ color: "var(--meddle-text-tertiary)" }}
-                >
-                  16px blur
-                </p>
+                <p className="mona-semi text-[10px]" style={{ color: "var(--meddle-text-tertiary)" }}>8px blur</p>
               </div>
-              <p
-                className="mona-semi text-[10px]"
-                style={{ color: "var(--meddle-text-tertiary)" }}
-              >
-                8px blur
-              </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom chapter title strip */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-px"
-        style={{ background: `rgba(${chapter.accentRgb}, 0.2)` }}
-      />
+      <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: `rgba(${chapter.accentRgb}, 0.2)` }} />
     </section>
   );
-}
-
-function accentRgbFromChapter(c: (typeof chapters)[0]) {
-  return c.accentRgb;
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -565,25 +497,38 @@ export default function AnakinPage() {
   const [active, setActive] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Lock body scroll
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = ""; };
   }, []);
 
+  // IntersectionObserver — works for both vertical (mobile) and horizontal (desktop)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const onScroll = () => {
-      const idx = Math.round(el.scrollLeft / window.innerWidth);
-      setActive(idx);
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
+    const sections = Array.from(el.querySelectorAll("[data-chapter]")) as HTMLElement[];
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+            const idx = sections.indexOf(e.target as HTMLElement);
+            if (idx !== -1) setActive(idx);
+          }
+        });
+      },
+      { root: el, threshold: 0.5 }
+    );
+    sections.forEach((s) => obs.observe(s));
+    return () => obs.disconnect();
   }, []);
 
   const scrollTo = (i: number) => {
-    containerRef.current?.scrollTo({
-      left: i * window.innerWidth,
+    const el = containerRef.current;
+    if (!el) return;
+    const mobile = window.innerWidth < 768;
+    el.scrollTo({
+      [mobile ? "top" : "left"]: i * (mobile ? window.innerHeight : window.innerWidth),
       behavior: "smooth",
     });
   };
@@ -593,30 +538,18 @@ export default function AnakinPage() {
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ background: "#020202" }}>
 
-      {/* Top progress bar */}
-      <div
-        className="absolute top-0 left-0 right-0 z-50 h-[2px]"
-        style={{ background: "rgba(255,255,255,0.06)" }}
-      >
+      {/* Progress bar */}
+      <div className="absolute top-0 left-0 right-0 z-50 h-[2px]" style={{ background: "rgba(255,255,255,0.06)" }}>
         <div
           className="h-full transition-all duration-500"
-          style={{
-            width: `${((active + 1) / chapters.length) * 100}%`,
-            background: current.accent,
-            boxShadow: `0 0 12px ${current.accent}`,
-          }}
+          style={{ width: `${((active + 1) / chapters.length) * 100}%`, background: current.accent, boxShadow: `0 0 12px ${current.accent}` }}
         />
       </div>
 
-      {/* Chapter nav — right edge */}
-      <nav className="absolute right-5 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-2.5">
+      {/* Nav dots — right edge, desktop only */}
+      <nav className="absolute right-3 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-2.5">
         {chapters.map((ch, i) => (
-          <button
-            key={ch.id}
-            onClick={() => scrollTo(i)}
-            title={ch.title}
-            className="relative flex items-center justify-end gap-2 group"
-          >
+          <button key={ch.id} onClick={() => scrollTo(i)} title={ch.title} className="relative flex items-center justify-end gap-2 group">
             <span
               className="mona-semi text-[9px] uppercase tracking-widest transition-all duration-200 opacity-0 group-hover:opacity-100 pr-1"
               style={{ color: i === active ? ch.accent : "var(--meddle-text-tertiary)" }}
@@ -626,8 +559,7 @@ export default function AnakinPage() {
             <div
               className="rounded-full transition-all duration-300"
               style={{
-                width: i === active ? "20px" : "6px",
-                height: "6px",
+                width: i === active ? "20px" : "6px", height: "6px",
                 background: i === active ? current.accent : "rgba(255,255,255,0.2)",
                 boxShadow: i === active ? `0 0 8px ${current.accent}` : "none",
               }}
@@ -636,53 +568,32 @@ export default function AnakinPage() {
         ))}
       </nav>
 
-      {/* Keyboard hint */}
-      <div
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3"
-      >
+      {/* Prev / counter / Next */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3">
         <button
           onClick={() => scrollTo(Math.max(0, active - 1))}
           disabled={active === 0}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-200 disabled:opacity-20"
-          style={{
-            background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(255,255,255,0.10)",
-            backdropFilter: "blur(12px)",
-            WebkitBackdropFilter: "blur(12px)",
-            color: "var(--meddle-text-tertiary)",
-          }}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all duration-200 disabled:opacity-20 min-h-[44px]"
+          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.10)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", color: "var(--meddle-text-tertiary)" }}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
             <path d="M8 2L4 6L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span className="mona-semi text-[10px] uppercase tracking-widest">Prev</span>
         </button>
-
         <div
-          className="px-4 py-1.5 rounded-xl"
-          style={{
-            background: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            backdropFilter: "blur(12px)",
-            WebkitBackdropFilter: "blur(12px)",
-          }}
+          className="px-4 py-2 rounded-xl min-h-[44px] flex items-center"
+          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
         >
           <span className="mona-semi text-[10px] uppercase tracking-widest" style={{ color: "var(--meddle-text-tertiary)" }}>
             {active + 1} / {chapters.length}
           </span>
         </div>
-
         <button
           onClick={() => scrollTo(Math.min(chapters.length - 1, active + 1))}
           disabled={active === chapters.length - 1}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-200 disabled:opacity-20"
-          style={{
-            background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(255,255,255,0.10)",
-            backdropFilter: "blur(12px)",
-            WebkitBackdropFilter: "blur(12px)",
-            color: "var(--meddle-text-tertiary)",
-          }}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all duration-200 disabled:opacity-20 min-h-[44px]"
+          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.10)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", color: "var(--meddle-text-tertiary)" }}
         >
           <span className="mona-semi text-[10px] uppercase tracking-widest">Next</span>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -691,25 +602,36 @@ export default function AnakinPage() {
         </button>
       </div>
 
-      {/* Horizontal scroll container */}
-      <div
-        ref={containerRef}
-        className="flex h-screen"
-        style={{
-          overflowX: "scroll",
-          overflowY: "hidden",
-          scrollSnapType: "x mandatory",
-          scrollbarWidth: "none",
-          msOverflowStyle: "none",
-        }}
-      >
-        {chapters.map((ch, i) => (
-          <ChapterSection key={ch.id} chapter={ch} isActive={i === active} />
+      {/* Scroll container — vertical on mobile, horizontal on desktop */}
+      <div ref={containerRef} className="anakin-scroll-container">
+        {chapters.map((ch) => (
+          <ChapterSection key={ch.id} chapter={ch} />
         ))}
       </div>
 
       <style>{`
         div::-webkit-scrollbar { display: none; }
+
+        .anakin-scroll-container {
+          display: flex;
+          flex-direction: column;
+          width: 100vw;
+          height: 100dvh;
+          overflow-x: hidden;
+          overflow-y: scroll;
+          scroll-snap-type: y mandatory;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+
+        @media (min-width: 768px) {
+          .anakin-scroll-container {
+            flex-direction: row;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+          }
+        }
       `}</style>
     </div>
   );
